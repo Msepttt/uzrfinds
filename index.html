@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UZR'S FINDS</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+background: #0d0d0d;
+color: #f2f2f2;
+font-family: Arial, Helvetica, sans-serif;
+padding: 20px;
+}
+h1 {
+text-align: center;
+margin-bottom: 24px;
+letter-spacing: 2px;
+}
+.grille {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+max-width: 1200px;
+margin: 0 auto;
+}
+@media (min-width: 900px) {
+.grille { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+}
+.produit {
+display: block;
+background: #1a1a1a;
+border-radius: 10px;
+overflow: hidden;
+text-decoration: none;
+color: inherit;
+transition: transform 0.15s;
+}
+.produit:hover { transform: scale(1.03); }
+.produit img {
+width: 100%;
+aspect-ratio: 1 / 1;
+object-fit: cover;
+display: block;
+}
+.produit p {
+padding: 10px;
+font-size: 14px;
+text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>UZR'S FINDS</h1>
+
+<div class="grille">
+
+<!-- Un bloc par produit. Copie-colle ce bloc pour en ajouter. -->
+<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
+<img src="images/produit1.jpg" alt="Produit 1">
+<p>Produit 1</p>
+</a>
+
+<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
+<img src="images/produit2.jpg" alt="Produit 2">
+<p>Produit 2</p>
+</a>
+
+<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
+<img src="images/produit3.jpg" alt="Produit 3">
+<p>Produit 3</p>
+</a>
+
+<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
+<img src="images/produit4.jpg" alt="Produit 4">
+<p>Produit 4</p>
+</a>
+
+</div>
+
+</body>
+</html>
