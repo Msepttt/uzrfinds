@@ -5,79 +5,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UZR'S FINDS</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-background: #0d0d0d;
-color: #f2f2f2;
-font-family: Arial, Helvetica, sans-serif;
-padding: 20px;
-}
-h1 {
-text-align: center;
-margin-bottom: 24px;
-letter-spacing: 2px;
-}
-.grille {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 12px;
-max-width: 1200px;
-margin: 0 auto;
-}
-@media (min-width: 900px) {
-.grille { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-}
-.produit {
-display: block;
-background: #1a1a1a;
-border-radius: 10px;
-overflow: hidden;
-text-decoration: none;
-color: inherit;
-transition: transform 0.15s;
-}
-.produit:hover { transform: scale(1.03); }
-.produit img {
-width: 100%;
-aspect-ratio: 1 / 1;
-object-fit: cover;
-display: block;
-}
-.produit p {
-padding: 10px;
-font-size: 14px;
-text-align: center;
-}
+:root{--bg:#141414;--card:#1e1e1e;--line:#2c2c2c;--txt:#f2f2f2;--mut:#9a9a9a;--acc:#c9e53b;--ok:#c9e53b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:48px}
+header{text-align:center;padding:28px 16px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:30px;font-weight:800;color:var(--acc)}
+.slogan{color:var(--mut);margin-top:6px}
+.liens{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.liens a{padding:10px 18px;border-radius:12px;background:var(--card);border:1.5px solid var(--acc);color:var(--txt);text-decoration:none;font-weight:600;font-size:14px}
+.outils{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:10px}
+.outils input,.outils select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+main{max-width:1200px;margin:0 auto;padding:0 16px}
+h2{font-size:20px;margin:26px 0 14px;display:flex;align-items:center;gap:12px;color:var(--acc)}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr);gap:16px}.outils{grid-template-columns:2fr 1fr}.outils input{grid-column:1/-1}}
+.carte{position:relative;display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;cursor:pointer;font:inherit}
+.carte img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#2a2a2a}
+.prix{position:absolute;top:10px;left:10px;background:var(--ok);color:#141414;font-weight:700;font-size:14px;padding:5px 10px;border-radius:10px}
+.info{padding:12px}
+.info p{font-weight:700;font-size:16px;margin-bottom:8px}
+.tag{display:inline-block;padding:4px 10px;border-radius:8px;background:#2a3310;color:var(--acc);font-size:12px;font-weight:700}
+.vide{color:var(--mut);text-align:center;padding:40px 0}
+.fond{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.fond.on{display:flex}
+.fenetre{width:100%;max-width:420px;background:#202020;border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center}
+.fenetre h3{font-size:22px;margin-bottom:8px}
+.fenetre p{color:var(--mut);line-height:1.45;margin-bottom:20px}
+.btn{display:block;width:100%;padding:16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;margin-bottom:12px;font-family:inherit}
+.btn.plein{background:var(--acc);border-color:var(--acc);color:#141414}
+.btn.off{opacity:.4;pointer-events:none}
+.fermer{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:16px;cursor:pointer;padding:6px;font-family:inherit}
 </style>
 </head>
 <body>
 
-<h1>UZR'S FINDS</h1>
+<header>
+  <h1 id="titre"></h1>
+  <p class="slogan" id="slogan"></p>
+  <nav class="liens" id="liens"></nav>
+</header>
 
-<div class="grille">
-
-<!-- Un bloc par produit. Copie-colle ce bloc pour en ajouter. -->
-<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
-<img src="images/produit1.jpg" alt="Produit 1">
-<p>Produit 1</p>
-</a>
-
-<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
-<img src="images/produit2.jpg" alt="Produit 2">
-<p>Produit 2</p>
-</a>
-
-<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
-<img src="images/produit3.jpg" alt="Produit 3">
-<p>Produit 3</p>
-</a>
-
-<a class="produit" href="METS_TON_LIEN_ICI" target="_blank" rel="noopener">
-<img src="images/produit4.jpg" alt="Produit 4">
-<p>Produit 4</p>
-</a>
-
+<div class="outils">
+  <input id="q" type="search" placeholder="Rechercher un produit…">
+  <select id="cat"><option value="">Toutes les catégories</option></select>
 </div>
 
+<main id="liste"></main>
+
+<!-- Fenêtre d’accueil -->
+<div class="fond" id="accueil">
+  <div class="fenetre">
+    <h3 id="accTitre"></h3>
+    <p id="accTexte"></p>
+    <a class="btn plein" id="accBtn" target="_blank" rel="noopener"></a>
+    <button class="fermer" data-fermer>Fermer</button>
+  </div>
+</div>
+
+<!-- Fenêtre produit -->
+<div class="fond" id="fiche">
+  <div class="fenetre">
+    <h3 id="fNom"></h3>
+    <p id="fCat"></p>
+    <a class="btn plein" id="fAgent" target="_blank" rel="noopener"></a>
+    <a class="btn" id="fWei" target="_blank" rel="noopener">Ouvrir le lien Weidian</a>
+    <button class="fermer" data-fermer>Fermer</button>
+  </div>
+</div>
+
+<script>
+/* ====== À MODIFIER ====== */
+const CONFIG = {
+  titre: "UZR'S FINDS",
+  slogan: "Les meilleurs liens !",
+  agent: "RizzitGO",
+  agentLien: "METS_TON_LIEN_AGENT",
+  reseaux: [["TikTok", "#"], ["Discord", "#"], ["Telegram", "#"]]
+};
+
+// Catégories dans l’ordre, avec les numéros de photos : [nom, premier, dernier]
+const CATEGORIES = [
+  ["Bas running", 1, 22],
+  ["Sweats / zips", 23, 34],
+  ["Vestes", 35, 53],
+  ["Chaussures", 54, 60],
+  ["T-shirts", 61, 65]
+];
+
+// Infos de chaque produit, par numéro de photo (images/produit12.jpg = 12).
+// Un produit absent de cette liste s’affiche quand même, avec son numéro.
+const INFOS = {
+  // 1: { nom: "Running division vert", prix: "11.00", agent: "https://...", weidian: "https://..." },
+  // 2: { nom: "T-shirt os", prix: "12.00", agent: "https://...", weidian: "https://..." },
+};
+/* ======================== */
+
+const P = [];
+CATEGORIES.forEach(([cat, a, b]) => {
+  for (let n = a; n <= b; n++) {
+    P.push(Object.assign({ n, cat, nom: "Produit " + n, prix: "", agent: "", weidian: "" }, INFOS[n] || {}));
+  }
+});
+
+const $ = s => document.querySelector(s);
+const q = $("#q"), sel = $("#cat"), liste = $("#liste");
+
+document.title = CONFIG.titre;
+$("#titre").textContent = CONFIG.titre;
+$("#slogan").textContent = CONFIG.slogan;
+[...CONFIG.reseaux, [CONFIG.agent, CONFIG.agentLien]].forEach(([nom, lien]) => {
+  const a = document.createElement("a");
+  a.textContent = nom; a.href = lien; a.target = "_blank"; a.rel = "noopener";
+  $("#liens").appendChild(a);
+});
+CATEGORIES.forEach(([cat]) => {
+  const o = document.createElement("option");
+  o.value = o.textContent = cat; sel.appendChild(o);
+});
+
+function lien(el, url) {
+  if (url) { el.href = url; el.classList.remove("off"); }
+  else { el.removeAttribute("href"); el.classList.add("off"); }
+}
+
+function ouvrir(p) {
+  $("#fNom").textContent = p.nom;
+  $("#fCat").textContent = "Catégorie : " + p.cat;
+  $("#fAgent").textContent = "Ouvrir le lien " + CONFIG.agent;
+  lien($("#fAgent"), p.agent);
+  lien($("#fWei"), p.weidian);
+  $("#fiche").classList.add("on");
+}
+
+function rendre() {
+  const t = q.value.trim().toLowerCase(), c = sel.value;
+  liste.innerHTML = "";
+  let total = 0;
+  CATEGORIES.forEach(([cat]) => {
+    if (c && c !== cat) return;
+    const items = P.filter(p => p.cat === cat && p.nom.toLowerCase().includes(t));
+    if (!items.length) return;
+    total += items.length;
+    const s = document.createElement("section");
+    const h = document.createElement("h2"); h.textContent = cat; s.appendChild(h);
+    const g = document.createElement("div"); g.className = "grille";
+    items.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "carte";
+      b.innerHTML = (p.prix ? '<span class="prix"></span>' : "") +
+        '<img loading="lazy" alt=""><div class="info"><p></p><span class="tag"></span></div>';
+      if (p.prix) b.querySelector(".prix").textContent = p.prix + "€";
+      const im = b.querySelector("img");
+      im.src = "images/produit" + p.n + ".jpg"; im.alt = p.nom;
+      b.querySelector("p").textContent = p.nom;
+      b.querySelector(".tag").textContent = p.cat;
+      b.addEventListener("click", () => ouvrir(p));
+      g.appendChild(b);
+    });
+    s.appendChild(g); liste.appendChild(s);
+  });
+  if (!total) liste.innerHTML = '<p class="vide">Aucun produit trouvé.</p>';
+}
+q.addEventListener("input", rendre);
+sel.addEventListener("change", rendre);
+
+function fermer() { document.querySelectorAll(".fond").forEach(f => f.classList.remove("on")); }
+document.querySelectorAll("[data-fermer]").forEach(b => b.addEventListener("click", fermer));
+document.querySelectorAll(".fond").forEach(f => f.addEventListener("click", e => { if (e.target === f) fermer(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+
+// Fenêtre d’accueil, une fois par visite
+$("#accTitre").textContent = "Rejoins " + CONFIG.agent + " !";
+$("#accTexte").textContent = "Inscris-toi sur " + CONFIG.agent + " avec mon lien pour commander tes produits.";
+$("#accBtn").textContent = "S’inscrire maintenant";
+$("#accBtn").href = CONFIG.agentLien;
+let vu = false;
+try { vu = sessionStorage.getItem("accueil") === "1"; } catch (e) {}
+if (!vu) {
+  $("#accueil").classList.add("on");
+  try { sessionStorage.setItem("accueil", "1"); } catch (e) {}
+}
+
+rendre();
+</script>
 </body>
 </html>
