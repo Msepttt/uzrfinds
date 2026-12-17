@@ -157,7 +157,7 @@ function rendre() {
         '<img loading="lazy" alt=""><div class="info"><p></p><span class="tag"></span></div>';
       if (p.prix) b.querySelector(".prix").textContent = p.prix + "€";
       const im = b.querySelector("img");
-      im.src = "images/produit" + p.n + ".jpg"; im.alt = p.nom;
+      im.src = "images/" + p.n + ".jpeg"; im.alt = p.nom;
       b.querySelector("p").textContent = p.nom;
       b.querySelector(".tag").textContent = p.cat;
       b.addEventListener("click", () => ouvrir(p));
